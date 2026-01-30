@@ -1,5 +1,54 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 
-body{
-    background: white;
+body {
+    background-color: #015f30; /* Un verde estilo mesa de poker */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background-color: white;
+    width: 250px;       /* Ancho definido */
+    height: 350px;      /* Alto definido */
+    border-radius: 15px;
+    position: relative; /* Importante para posicionar los iconos en las esquinas */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Georgia", serif;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.5); /* Le doy un poco de profundidad */
+}
+
+/* Clases para manejar los colores según la pinta */
+.heart, .diamond {
+    color: red;
+}
+
+.spade, .club {
+    color: black;
+}
+
+/* Estilos para los iconos de las esquinas */
+.top-suit {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 3rem;
+}
+
+.bottom-suit {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 3rem;
+    transform: rotate(180deg); /* Roto el icono de abajo 180 grados */
+}
+
+/* El número o letra en el centro */
+.number {
+    font-size: 6rem;
+    font-weight: bold;
 }
