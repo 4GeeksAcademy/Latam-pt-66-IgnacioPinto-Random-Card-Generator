@@ -7,50 +7,73 @@ import "./assets/img/4geeks.ico";
 
 // random card generator
 
-window.onload = function() {
-  // --- INICIO DE MI CÓDIGO (Ignacio Pinto) ---
-  
-  // 1. Defino los arrays con los posibles valores de la carta
-  // Como ingeniero, me gusta tener los datos estructurados primero.
-  const cardValues = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
-  
-  // 2. Defino las pintas (suits) disponibles. 
-  // Cada objeto tiene el nombre de la clase CSS y el símbolo visual.
-  const cardSuits = [
-    { name: "heart", icon: "♥" },
-    { name: "diamond", icon: "♦" },
-    { name: "spade", icon: "♠" },
-    { name: "club", icon: "♣" }
-  ];
+// --- INICIO DE MI CÓDIGO (Ignacio Pinto) ---
 
-  // 3. Función auxiliar para obtener un elemento aleatorio de cualquier array
-  // Esto hace el código más limpio y reutilizable.
-  function getRandomElement(array) {
-    let randomIndex = Math.floor(Math.random() * array.length);
-    return array[randomIndex];
-  }
+// Defino las variables globales para reutilizarlas
+const cardValues = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+const cardSuits = [
+  { name: "heart", icon: "♥" },
+  { name: "diamond", icon: "♦" },
+  { name: "spade", icon: "♠" },
+  { name: "club", icon: "♣" }
+];
 
-  // 4. Selecciono aleatoriamente el valor y la pinta
+// Función auxiliar para aleatoriedad
+function getRandomElement(array) {
+  let randomIndex = Math.floor(Math.random() * array.length);
+  return array[randomIndex];
+}
+
+// 1. REFACTORIZACIÓN: Encapsulé la lógica en una función
+// Esto me permite llamarla cuando carga la página, cuando hago click o cuando pasa el tiempo.
+function generateRandomCard() {
   let randomValue = getRandomElement(cardValues);
   let randomSuit = getRandomElement(cardSuits);
-
-  // 5. Capturo el elemento HTML de la carta
   let cardElement = document.querySelector("#card");
 
-  // 6. Reseteo las clases del elemento para evitar conflictos y agrego la pinta seleccionada
-  // Mantengo la clase base 'card' y le sumo la clase de la pinta (ej: 'heart')
+  // Limpio clases anteriores y agrego la nueva
   cardElement.className = "card " + randomSuit.name;
 
-  // 7. Construyo el HTML interno de la carta
-  // Uso template literals para inyectar los valores dinámicamente.
-  // Coloco el icono arriba a la izquierda, el número en el centro y el icono invertido abajo a la derecha.
+  // Actualizo el HTML
   cardElement.innerHTML = `
     <span class="top-suit">${randomSuit.icon}</span>
     <span class="number">${randomValue}</span>
     <span class="bottom-suit">${randomSuit.icon}</span>
   `;
+  
+  console.log(`Nueva carta generada: ${randomValue} de ${randomSuit.name}`);
+}
 
-  // Log para verificar en consola que todo cargó correctamente
-  console.log("¡Hola Rigo! Carta generada exitosamente por Ignacio Pinto.");
-  console.log(`Carta: ${randomValue} de ${randomSuit.name}`);
+// 2. Lógica para cambiar el tamaño de la carta dinámicamente
+function updateCardDimensions() {
+    let widthInput = document.querySelector("#width").value;
+    let heightInput = document.querySelector("#height").value;
+    let cardElement = document.querySelector("#card");
+
+    // Valido que no estén vacíos para evitar errores visuales
+    if(widthInput > 0) cardElement.style.width = widthInput + "px";
+    if(heightInput > 0) cardElement.style.height = heightInput + "px";
+}
+
+window.onload = function() {
+  // A. Generar primera carta al cargar
+  generateRandomCard();
+
+  // B. RETO: Botón para generar nueva carta
+  let generateBtn = document.querySelector("#generate-btn");
+  generateBtn.addEventListener("click", generateRandomCard);
+
+  // C. RETO: Timer cada 10 segundos
+  // Uso setInterval para ejecutar la función repetidamente
+  setInterval(generateRandomCard, 10000);
+
+  // D. RETO: Inputs para dimensiones
+  // Escucho el evento 'change' o 'input' para actualizar en tiempo real
+  let widthInput = document.querySelector("#width");
+  let heightInput = document.querySelector("#height");
+
+  widthInput.addEventListener("input", updateCardDimensions);
+  heightInput.addEventListener("input", updateCardDimensions);
+
+  console.log("Sistema iniciado: Botón, Timer y Redimensionado activos.");
 };

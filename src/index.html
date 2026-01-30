@@ -15,6 +15,18 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+    <div class="controls-container">
+        <div>
+            <label for="width">Ancho (px):</label>
+            <input type="number" id="width" placeholder="250" value="250">
+        </div>
+        <div>
+            <label for="height">Alto (px):</label>
+            <input type="number" id="height" placeholder="350" value="350">
+        </div>
+        <button id="generate-btn">Nueva Carta</button>
+    </div>
+
     <div id="card" class="card"></div>
 
     <script type="module" src="/app.js"></script>

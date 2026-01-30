@@ -1,37 +1,67 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 
 body {
-    background-color: #015f30; /* Un verde estilo mesa de poker */
+    background-color: #015f30;
     display: flex;
+    flex-direction: column; /* Cambio importante: apilar elementos verticalmente */
     justify-content: center;
     align-items: center;
     height: 100vh;
     margin: 0;
+    font-family: sans-serif;
 }
 
+/* Estilos para mis nuevos controles */
+.controls-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 30px; /* Espacio entre controles y carta */
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.controls-container input {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 60px;
+}
+
+.controls-container button {
+    padding: 8px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.controls-container button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Estilos de la Carta (Mismos de antes) --- */
 .card {
     background-color: white;
-    width: 250px;       /* Ancho definido */
-    height: 350px;      /* Alto definido */
+    width: 250px;       /* Valor inicial por defecto */
+    height: 350px;      /* Valor inicial por defecto */
     border-radius: 15px;
-    position: relative; /* Importante para posicionar los iconos en las esquinas */
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: "Georgia", serif;
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.5); /* Le doy un poco de profundidad */
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+    transition: all 0.3s ease; /* Agregué una transición suave al cambiar tamaño */
 }
 
-/* Clases para manejar los colores según la pinta */
-.heart, .diamond {
-    color: red;
-}
+.heart, .diamond { color: red; }
+.spade, .club { color: black; }
 
-.spade, .club {
-    color: black;
-}
-
-/* Estilos para los iconos de las esquinas */
 .top-suit {
     position: absolute;
     top: 15px;
@@ -44,10 +74,9 @@ body {
     bottom: 15px;
     right: 15px;
     font-size: 3rem;
-    transform: rotate(180deg); /* Roto el icono de abajo 180 grados */
+    transform: rotate(180deg);
 }
 
-/* El número o letra en el centro */
 .number {
     font-size: 6rem;
     font-weight: bold;
